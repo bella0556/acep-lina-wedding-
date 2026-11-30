@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Wedding Of Acep & Lina</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a0f0a;color:#f5e6c8;font-family:Georgia,serif;text-align:center}
+.cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:20px;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),#2b1a10}
+h1{font-size:55px;color:#e8c97a;line-height:1}
+h2{font-size:32px;color:#e8c97a;margin:15px 0}
+.card{background:#2e1f14;margin:15px;border-radius:20px;padding:25px;border:1px solid #5a3d1e}
+.ayat{background:#f5e6c8;color:#3a2410;padding:25px;border-radius:20px;margin:15px;font-style:italic}
+.nama{font-size:30px;color:#e8c97a}
+.ortu{font-size:15px;opacity:.9;margin-top:5px}
+.btn{background:#d4af37;color:#1a0f0a;padding:14px 30px;border:none;border-radius:30px;font-size:17px;font-weight:bold;margin-top:15px;cursor:pointer}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0}
+.gift{background:#f5e6c8;color:#3a2410;padding:20px;border-radius:15px;margin-top:15px}
+</style>
+</head>
+<body>
+
+<div class="cover" id="cover">
+<p>Kepada Yth<br>Bapak/Ibu/Saudara/i</p>
+<h2 id="tamu" style="color:#fff">Tamu Undangan</h2>
+<p>The Wedding Of</p>
+<h1>Acep<br>&<br>Lina</h1>
+<p style="margin-top:15px">Minggu, 06 Desember 2026<br>Palabuhanratu, Sukabumi</p>
+<button class="btn" onclick="buka()">💌 Buka Undangan</button>
+</div>
+
+<div id="isi" style="display:none">
+<div class="ayat">
+"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."<br><br><b>QS Ar-Rum : 21</b>
+</div>
+
+<div class="card">
+<h2>Mempelai</h2>
+<p class="nama">Lina Hamidah</p>
+<p class="ortu">Putri dari Bapak <b>Ujang Hendrayadi</b> & Ibu <b>Herlinawati</b></p>
+<br>
+<p style="font-size:30px;color:#e8c97a">&</p>
+<br>
+<p class="nama">Acep Parhan Burhanudin</p>
+<p class="ortu">Putra dari Bapak <b>Supriatman</b> & Ibu <b>Euis Nugrawati</b></p>
+</div>
+
+<div class="card">
+<h2>Akad & Resepsi</h2>
+<p>Minggu, 06 Desember 2026<br>08.00 - Selesai<br>Kp. Cikadu, Palabuhanratu</p>
+<br>
+<a href="https://maps.google.com/?q=Kp.+Cikadu,+Palabuhanratu" target="_blank"><button class="btn">📍 Lihat Lokasi</button></a>
+</div>
+
+<div class="card">
+<h2>RSVP</h2>
+<input id="namaRsvp" placeholder="Nama Kamu">
+<select id="hadir"><option>Hadir</option><option>Berhalangan</option></select>
+<textarea id="ucapan" placeholder="Ucapan Doa..."></textarea>
+<button class="btn" onclick="kirimWa()">Kirim via WhatsApp</button>
+</div>
+
+<div class="card">
+<h2>Wedding Gift</h2>
+<div class="gift">
+<b>SeaBank</b><br>
+<span style="font-size:22px">901043235746</span><br>
+a.n Lina Hamidah<br><br>
+<button class="btn" onclick="navigator.clipboard.writeText('901043235746');alert('Nomor disalin!')">Salin Nomor</button>
+</div>
+</div>
+<p style="padding:20px;opacity:.7">Terima kasih atas doa & kehadiran Anda<br>Acep & Lina</p>
+</div>
+
+<script>
+let p=new URLSearchParams(location.search).get('to');
+if(p) document.getElementById('tamu').innerText=p.replaceAll('-',' ');
+function buka(){document.getElementById('cover').style.display='none';document.getElementById('isi').style.display='block';window.scrollTo(0,0)}
+function kirimWa(){let n=document.getElementById('namaRsvp').value;let h=document.getElementById('hadir').value;let u=document.getElementById('ucapan').value;window.open('https://wa.me/6281234567890?text='+encodeURIComponent('Halo, saya '+n+' - '+h+' - Ucapan: '+u))}
+</script>
+</body>
+</html>
